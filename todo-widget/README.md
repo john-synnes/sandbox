@@ -18,4 +18,15 @@ Tune keywords, caps and thresholds in `ranker/config.json`.
 - `ranker/` ranking and rendering (Python, stdlib only). Tests: `cd ranker && python3 -m unittest`.
 - `DAILY_RUN.md` what the scheduled run does.
 - Output lives in the private repo `john-synnes/todo-widget-data`, because task names are confidential and this repo is public.
-- Widget (Tauri, macOS): not built yet. It will read `today.json` and mark tasks done in Monday.
+- `app/` the widget "Today" (Tauri, macOS). Pinned to the desktop behind your windows, with a menu-bar icon
+  (show/hide, refresh, settings, quit). Reads `today.json` from the data repo every 30 minutes and ticks
+  tasks off in Monday. GitHub Actions builds a universal `.dmg` on every change.
+
+## Install the widget
+
+1. Download `Today-macOS` from the latest run of "Build Today widget (macOS)" under Actions, unzip, open the `.dmg`, drag Today to Applications.
+2. The app is unsigned, so clear the download flag once: `xattr -dr com.apple.quarantine /Applications/Today.app`
+3. Open Today, then add two tokens in Settings (gear icon):
+   - GitHub: a fine-grained personal access token with access to `todo-widget-data` only, permission Contents: read-only.
+   - Monday: your personal API token from the Developer Center.
+4. Drag the widget by its date to where you want it. It remembers its position.
