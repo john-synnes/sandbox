@@ -1,0 +1,14 @@
+{
+  "timezone": "Europe/Copenhagen",
+  "caps": { "today": 5, "week": 8 },
+  "stale_overdue_days": 7,
+  "stale_no_deadline_days": 21,
+  "week_horizon_days": 7,
+  "admin_boards": ["1835209899"],
+  "excluded_boards": ["1263754900", "5106879241"],
+  "internal_prefixes": ["Team:", "Dear Future internal:", "Hiring:"],
+  "admin_keywords": ["timesheet", "pleo", "harvest", "receipts", "write-down", "holiday", "missing w", "hours in", "approve w", "officevibe", "corpay", "invoice approval"],
+  "revenue_keywords": ["proposal", "retainer", "contract", "scope", "pitch", "licence", "license", "budget", "invoic", "renewal", "agreement", "price", "pricing", "margin", "upsell", "deal", "reseller", "takeover"],
+  "done_statuses": ["done", "churned"],
+  "priority_points": { "critical": 40, "high": 30, "medium": 10, "low": 0 }
+}
