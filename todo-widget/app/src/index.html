@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Today</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="slip" id="slip">
+    <header class="head" data-tauri-drag-region>
+      <div data-tauri-drag-region>
+        <p class="eyebrow" id="weekday" data-tauri-drag-region></p>
+        <h1 id="date" data-tauri-drag-region>Today</h1>
+      </div>
+      <button class="icon" id="refresh-btn" title="Refresh" aria-label="Refresh">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5V6h-2.5"/></svg>
+      </button>
+    </header>
+
+    <p class="note" id="note" hidden></p>
+
+    <div id="list">
+      <section class="block" id="today-block">
+        <h2><span>Today</span><span class="count" id="today-count"></span></h2>
+        <ol class="items" id="today"></ol>
+        <button class="overflow" id="overflow-btn" hidden></button>
+        <ol class="items" id="overflow" hidden></ol>
+      </section>
+
+      <section class="block">
+        <h2><span>This week</span><span class="count" id="week-count"></span></h2>
+        <ol class="items" id="week"></ol>
+      </section>
+
+      <section class="block admin">
+        <button class="admin-line" id="admin-btn" aria-expanded="false"></button>
+        <ol class="items small" id="admin" hidden></ol>
+      </section>
+    </div>
+
+    <form class="settings" id="settings" hidden>
+      <h2><span>Settings</span></h2>
+      <label>GitHub token <small>read access to the data repo</small>
+        <input type="password" id="github_token" autocomplete="off" spellcheck="false" />
+      </label>
+      <label>Monday API token <small>to tick tasks off</small>
+        <input type="password" id="monday_token" autocomplete="off" spellcheck="false" />
+      </label>
+      <label>Data repo
+        <input type="text" id="data_repo" spellcheck="false" />
+      </label>
+      <div class="row">
+        <button type="button" class="ghost" id="settings-cancel">Cancel</button>
+        <button type="submit" class="solid">Save</button>
+      </div>
+    </form>
+
+    <footer class="foot">
+      <span id="parked"></span>
+      <button class="icon small" id="settings-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.4"/><path d="M10 2.8v2M10 15.2v2M2.8 10h2M15.2 10h2M4.9 4.9l1.4 1.4M13.7 13.7l1.4 1.4M4.9 15.1l1.4-1.4M13.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </footer>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -81,7 +81,7 @@ def rank(items, today, previous=None, cfg=CONFIG):
         bucket, score, why = classify(item, today, cfg)
         buckets[bucket].append({
             "id": str(item["id"]), "name": item["name"], "url": item.get("url"),
-            "board": item.get("board_name"), "deadline": item.get("deadline"),
+            "board": item.get("board_name"), "board_id": str(item.get("board_id") or ""), "deadline": item.get("deadline"),
             "priority": item.get("priority"), "why": why, "score": score,
         })
     for b in buckets.values():
